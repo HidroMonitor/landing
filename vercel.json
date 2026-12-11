@@ -7,6 +7,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/app", "destination": "https://hidromonitor-plataforma.vercel.app/app" },
+    { "source": "/app/", "destination": "https://hidromonitor-plataforma.vercel.app/app/" },
     { "source": "/app/:path*", "destination": "https://hidromonitor-plataforma.vercel.app/app/:path*" },
     { "source": "/api/:path*", "destination": "https://hidromonitor-plataforma.vercel.app/api/:path*" },
     { "source": "/sugestao", "destination": "https://hidromonitor-plataforma.vercel.app/sugestao" },
