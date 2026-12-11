@@ -60,7 +60,13 @@ if (params.has("poster")) {
 // primeira interação, para não travar o carregamento da página.
 function mount3d(visual) {
   const events = ["pointermove", "pointerdown", "wheel", "touchstart", "keydown", "scroll"];
-  const start = async () => {
+  let started = false;
+  const start = async (ev) => {
+    if (started) return;
+    if (ev && !ev.isTrusted) return;
+    if (ev?.type === "scroll" && window.scrollY === 0) return;
+    if (ev?.type === "pointermove" && ev.clientX === 0 && ev.clientY === 0 && ev.movementX === 0 && ev.movementY === 0) return;
+    started = true;
     events.forEach((e) => removeEventListener(e, start));
     try {
       const { mountMeter } = await import("./meter3d.js");
@@ -70,5 +76,5 @@ function mount3d(visual) {
       console.warn("Hidrômetro 3D indisponível, mantendo os posters.", err);
     }
   };
-  events.forEach((e) => addEventListener(e, start, { once: true, passive: true }));
+  events.forEach((e) => addEventListener(e, start, { passive: true }));
 }
