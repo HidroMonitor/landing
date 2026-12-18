@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.hidromonitor.app",
+      "sha256_cert_fingerprints": [
+        "PREENCHER_SHA256_DO_GOOGLE_PLAY_APP_SIGNING"
+      ]
+    }
+  }
+]

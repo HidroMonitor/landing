@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["PREENCHER_TEAM_ID.br.com.hidromonitor.app"],
+        "components": [
+          {
+            "/": "/app/*",
+            "comment": "Abre links do painel HidroMonitor (convites, alertas, nova senha) direto no app"
+          }
+        ]
+      }
+    ]
+  }
+}
